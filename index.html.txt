@@ -195,20 +195,193 @@
     <div id="toast-box" class="fixed bottom-6 right-6 z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- =====================================================================
+         STAGE 1: VEROLAFLIX LANDING PAGE
+         ===================================================================== -->
+    <section id="stage-1-landing" class="min-h-screen w-full relative flex flex-col justify-between overflow-hidden bg-[#141414]">
+        <!-- Cinematic Poster Mosaic Backdrop -->
+        <div class="absolute inset-0 grid grid-cols-3 sm:grid-cols-6 gap-2 opacity-30 scale-105 -rotate-3 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+            <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=500&q=70" alt="" class="w-full h-full object-cover rounded">
+        </div>
+        <div class="landing-backdrop absolute inset-0 pointer-events-none"></div>
+
+        <!-- Stage 1 Top Bar -->
+        <header class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-12 py-6 flex items-center justify-between">
+            <a href="#" onclick="goToStage(1); return false;" class="verolaflix-logo text-4xl sm:text-5xl tracking-wider">
+                VEROLAFLIX
+            </a>
+            <button onclick="goToStage(2, false)" class="px-5 py-2 rounded bg-[#E50914] hover:bg-[#F40612] text-white font-semibold text-sm transition shadow-lg">
+                Sign In
+            </button>
+        </header>
+
+        <!-- Stage 1 Center Hero -->
+        <div class="relative z-10 max-w-3xl mx-auto px-6 text-center my-auto py-16">
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1] mb-5">
+                Unlimited movies, TV shows, anime, and more.
+            </h1>
+            <p class="text-lg sm:text-2xl font-normal text-zinc-200 mb-4">
+                Watch anywhere. Cancel anytime.
+            </p>
+            <p class="text-sm sm:text-lg text-zinc-300 mb-7">
+                Ready to watch? Enter your email to create or restart your membership.
+            </p>
+
+            <form id="landing-email-form" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-2xl mx-auto">
+                <input
+                    type="email"
+                    id="landing-email-input"
+                    placeholder="Email address"
+                    class="flex-1 px-5 py-4 rounded bg-black/75 border border-zinc-500/80 text-white placeholder-zinc-400 text-base focus:outline-none focus:border-white focus:ring-2 focus:ring-white/30 transition"
+                >
+                <button
+                    type="submit"
+                    class="px-8 py-4 rounded bg-[#E50914] hover:bg-[#F40612] text-white font-bold text-lg sm:text-xl flex items-center justify-center gap-2 transition shadow-xl shadow-red-950/50 active:scale-[0.98] shrink-0"
+                >
+                    <span>Get Started &gt;</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Stage 1 Footer Strip -->
+        <div class="relative z-10 border-t-8 border-zinc-800/80 bg-black/80 py-6 text-center text-xs text-zinc-400">
+            Verolaflix Streaming • Anime, Sci-Fi, Action, Comedy, Documentary, Mystery, Fantasy &amp; Holiday Specials
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         STAGE 2: AUTHENTICATION (SIGN IN / SIGN UP WITH AGE & GENDER)
+         ===================================================================== -->
+    <section id="stage-2-auth" class="hidden min-h-screen w-full relative flex flex-col justify-between bg-[#141414]">
+        <div class="landing-backdrop absolute inset-0 pointer-events-none"></div>
+
+        <!-- Stage 2 Header -->
+        <header class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-12 py-6 flex items-center justify-between">
+            <a href="#" onclick="goToStage(1); return false;" class="verolaflix-logo text-4xl sm:text-5xl tracking-wider">
+                VEROLAFLIX
+            </a>
+            <button onclick="goToStage(1)" class="text-sm text-zinc-400 hover:text-white transition">
+                ← Back to Home
+            </button>
+        </header>
+
+        <!-- Auth Form Card -->
+        <div class="relative z-10 w-full max-w-[460px] mx-auto px-6 py-8 my-auto">
+            <div class="bg-black/85 backdrop-blur-md border border-zinc-800 rounded-lg p-8 sm:p-11 shadow-2xl">
+                <h2 id="auth-heading" class="text-3xl font-bold text-white mb-6">Sign In</h2>
+
+                <form id="auth-form" class="space-y-4">
+                    <!-- Sign Up Fields: Full Name, Age, Gender -->
+                    <div id="signup-extra-fields" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1">Full Name</label>
+                            <input
+                                type="text"
+                                id="auth-name-input"
+                                placeholder="Enter your full name"
+                                class="w-full px-4 py-3 rounded bg-[#333333] border border-transparent focus:border-white text-white placeholder-zinc-400 text-sm focus:outline-none transition"
+                            >
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Age</label>
+                                <input
+                                    type="number"
+                                    id="auth-age-input"
+                                    min="1"
+                                    max="120"
+                                    placeholder="e.g. 24"
+                                    class="w-full px-4 py-3 rounded bg-[#333333] border border-transparent focus:border-white text-white placeholder-zinc-400 text-sm focus:outline-none transition"
+                                >
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Gender</label>
+                                <select
+                                    id="auth-gender-input"
+                                    class="w-full px-3.5 py-3 rounded bg-[#333333] border border-transparent focus:border-white text-white text-sm focus:outline-none transition"
+                                >
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Non-binary">Non-binary</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Email Address</label>
+                        <input
+                            type="email"
+                            id="auth-email-input"
+                            required
+                            placeholder="Email or phone number"
+                            class="w-full px-4 py-3 rounded bg-[#333333] border border-transparent focus:border-white text-white placeholder-zinc-400 text-sm focus:outline-none transition"
+                        >
+                    </div>
+
+                    <!-- Password Input -->
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Password</label>
+                        <input
+                            type="password"
+                            id="auth-password-input"
+                            required
+                            placeholder="Password"
+                            value="••••••••"
+                            class="w-full px-4 py-3 rounded bg-[#333333] border border-transparent focus:border-white text-white placeholder-zinc-400 text-sm focus:outline-none transition"
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="auth-submit-button"
+                        class="w-full py-3.5 mt-2 rounded bg-[#E50914] hover:bg-[#F40612] text-white font-bold text-base transition active:scale-[0.99]"
+                    >
+                        Sign In
+                    </button>
+
+                    <div class="flex items-center justify-between text-xs text-zinc-400 pt-1">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" checked class="accent-[#E50914] rounded">
+                            <span>Remember me</span>
+                        </label>
+                        <button type="button" onclick="showToast('Password recovery email sent.')" class="hover:underline">Need help?</button>
+                    </div>
+                </form>
+
+                <div class="mt-8 text-zinc-400 text-sm">
+                    <span id="auth-switch-prompt">New to Verolaflix?</span>
+                    <button type="button" id="auth-switch-btn" onclick="toggleAuthMode()" class="text-white font-semibold hover:underline ml-1">
+                        Sign up now.
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="h-6"></div>
+    </section>
+
+    <!-- =====================================================================
          STAGE 3: "WHO'S WATCHING?" PROFILE GATE (SUNNY, CLOUDY, + ADD, MANAGE PROFILES)
          ===================================================================== -->
     <section id="stage-3-profiles" class="hidden min-h-screen w-full flex flex-col items-center justify-center bg-[#141414] px-6 py-12 relative">
-        <!-- Top Wordmark & Account Button -->
-        <div class="absolute top-6 inset-x-6 sm:inset-x-12 flex items-center justify-between">
+        <!-- Top Wordmark -->
+        <div class="absolute top-6 left-6 sm:left-12 flex items-center gap-4">
             <span class="verolaflix-logo text-3xl sm:text-4xl">VEROLAFLIX</span>
-            <button
-                id="stage3-account-btn"
-                onclick="handleAccountButtonClick()"
-                class="px-3.5 py-1.5 rounded bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700 hover:border-white text-zinc-200 hover:text-white text-xs font-semibold flex items-center gap-2 transition shadow-lg"
-            >
-                <span id="stage3-account-mini-avatar" class="w-5 h-5 rounded-full overflow-hidden inline-block shrink-0"></span>
-                <span id="stage3-account-btn-label">Account</span>
-            </button>
         </div>
 
         <div class="max-w-4xl w-full text-center">
@@ -234,100 +407,11 @@
                     Manage Profiles
                 </button>
                 <button
-                    onclick="goToStage(3)"
+                    onclick="goToStage(1)"
                     class="px-6 py-2.5 border border-zinc-700 hover:border-zinc-400 text-zinc-500 hover:text-zinc-200 text-sm tracking-widest uppercase transition rounded"
                 >
                     Sign Out
                 </button>
-            </div>
-        </div>
-
-        <!-- Account & Profile Picture Customization Modal (Unlocked once logged in) -->
-        <div id="account-custom-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="bg-[#181818] border border-zinc-700 rounded-lg max-w-md w-full p-7 shadow-2xl text-left">
-                <div class="flex items-center justify-between mb-1">
-                    <h2 class="text-2xl font-bold text-white">Account &amp; Profile Picture</h2>
-                    <button type="button" onclick="closeAccountCustomizationModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
-                </div>
-                <p class="text-sm text-zinc-400 mb-5">Customize your profile picture, display name, and account details.</p>
-
-                <!-- Select Which Profile to Customize -->
-                <div class="mb-4">
-                    <label class="block text-xs text-zinc-400 mb-1.5">Select Profile</label>
-                    <div id="acct-profile-selector" class="flex flex-wrap gap-2"></div>
-                </div>
-
-                <!-- Live Preview & Name -->
-                <div class="flex items-center gap-4 mb-5">
-                    <div id="acct-avatar-preview" class="w-20 h-20 rounded-md shrink-0 overflow-hidden shadow-lg border border-zinc-700"></div>
-                    <div class="flex-1 space-y-2">
-                        <label class="block text-xs text-zinc-400">Display Name</label>
-                        <input
-                            type="text"
-                            id="acct-display-name-input"
-                            placeholder="Enter profile name"
-                            maxlength="18"
-                            class="w-full px-3.5 py-2 rounded bg-[#333333] text-white placeholder-zinc-400 text-sm focus:outline-none focus:ring-2 focus:ring-white"
-                        >
-                    </div>
-                </div>
-
-                <!-- Smiley Avatar Style Picker -->
-                <div class="mb-4">
-                    <label class="block text-xs text-zinc-400 mb-2">Choose Avatar Style</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="selectAccountAvatarStyle('sunny')" id="acct-style-sunny" class="p-2 rounded border border-zinc-700 hover:border-white flex items-center gap-2 text-xs text-zinc-200 bg-zinc-900">
-                            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 inline-block"></span> Sunny Gold
-                        </button>
-                        <button type="button" onclick="selectAccountAvatarStyle('cloudy')" id="acct-style-cloudy" class="p-2 rounded border border-zinc-700 hover:border-white flex items-center gap-2 text-xs text-zinc-200 bg-zinc-900">
-                            <span class="w-3.5 h-3.5 rounded-full bg-sky-500 inline-block"></span> Cloudy Blue
-                        </button>
-                        <button type="button" onclick="selectAccountAvatarStyle('emerald')" id="acct-style-emerald" class="p-2 rounded border border-zinc-700 hover:border-white flex items-center gap-2 text-xs text-zinc-200 bg-zinc-900">
-                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block"></span> Mint Smile
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Custom Profile Picture URL or Upload -->
-                <div class="mb-5 space-y-2">
-                    <label class="block text-xs text-zinc-400">Custom Profile Picture (Optional Image URL or Upload)</label>
-                    <input
-                        type="url"
-                        id="acct-custom-img-url"
-                        oninput="previewCustomAccountImageUrl(this.value)"
-                        placeholder="https://example.com/my-avatar.jpg"
-                        class="w-full px-3.5 py-2 rounded bg-[#333333] text-white placeholder-zinc-500 text-xs focus:outline-none focus:ring-2 focus:ring-white"
-                    >
-                    <div class="flex items-center justify-between pt-1">
-                        <label class="px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 font-medium cursor-pointer transition">
-                            <span>Upload Photo</span>
-                            <input type="file" id="acct-custom-img-file" accept="image/*" onchange="handleAccountImageUpload(event)" class="hidden">
-                        </label>
-                        <button type="button" onclick="clearCustomAccountImage()" class="text-xs text-zinc-400 hover:text-white underline">
-                            Reset to Smiley
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Account Email -->
-                <div class="mb-6">
-                    <label class="block text-xs text-zinc-400 mb-1">Account Email</label>
-                    <input
-                        type="email"
-                        id="acct-email-input"
-                        placeholder="member@verolaflix.com"
-                        class="w-full px-3.5 py-2 rounded bg-[#333333] text-white placeholder-zinc-500 text-xs focus:outline-none focus:ring-2 focus:ring-white"
-                    >
-                </div>
-
-                <div class="flex justify-end gap-3 border-t border-zinc-800 pt-4">
-                    <button type="button" onclick="closeAccountCustomizationModal()" class="px-5 py-2 rounded border border-zinc-600 hover:border-white text-zinc-300 hover:text-white text-sm font-semibold transition">
-                        Cancel
-                    </button>
-                    <button type="button" onclick="saveAccountCustomization()" class="px-6 py-2 rounded bg-[#E50914] hover:bg-[#F40612] text-white text-sm font-bold transition">
-                        Save Changes
-                    </button>
-                </div>
             </div>
         </div>
 
@@ -672,13 +756,9 @@
     </div>
 
     <!-- =====================================================================
-         CLOUDFLARE LOGIN / SIGN-IN LINK & MEDIA CATALOG CONFIGURATION
+         DEVELOPER-EDITABLE MEDIA CATALOG CONFIGURATION (`MEDIA_CATALOG`)
          ===================================================================== -->
     <script>
-        // Replace this URL with your Cloudflare login / sign-in page URL
-        // When returning from your login page, add ?logged_in=1 or #logged_in (or set localStorage 'verolaflix_logged_in' = 'true')
-        const AUTH_PAGE_URL = "/login";
-
         const MEDIA_CATALOG = [
             // =================================================================
             // 1. ANIME
@@ -1209,11 +1289,9 @@
         // =====================================================================
         const STORAGE_KEY_FAVS = "verolaflix_favorites_v5";
         const STORAGE_KEY_SESSION = "verolaflix_session_v1";
-        const STORAGE_KEY_LOGGED_IN = "verolaflix_logged_in";
 
         const state = {
-            currentStage: 3,
-            isLoggedIn: false,
+            currentStage: 1,
             isSignUpMode: false,
             dashboardTab: "home", // 'home' | 'favorites'
             userAccount: {
@@ -1223,33 +1301,19 @@
                 gender: ""
             },
             profiles: [
-                { id: "sunny", name: "Sunny", type: "sunny", customAvatar: "", isDefault: true },
-                { id: "cloudy", name: "Cloudy", type: "cloudy", customAvatar: "", isDefault: true }
+                { id: "sunny", name: "Sunny", type: "sunny", isDefault: true },
+                { id: "cloudy", name: "Cloudy", type: "cloudy", isDefault: true }
             ],
             isManagingProfiles: false,
             editingProfileId: null,
             modalAvatarType: "emerald",
-            acctEditingProfileId: "sunny",
-            acctModalAvatarType: "sunny",
-            acctModalCustomImage: "",
             activeProfile: null,
             favorites: new Set(["attack-on-titan", "stranger-things", "red-notice"]),
             modalItemId: ""
         };
 
-        // Hydrate saved favorites, login flag & session from localStorage / URL
+        // Hydrate saved favorites & session from localStorage
         (function loadSavedData() {
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const hash = window.location.hash || "";
-                if (params.get("logged_in") === "1" || params.get("logged_in") === "true" || hash.includes("logged_in")) {
-                    localStorage.setItem(STORAGE_KEY_LOGGED_IN, "true");
-                    state.isLoggedIn = true;
-                } else if (localStorage.getItem(STORAGE_KEY_LOGGED_IN) === "true") {
-                    state.isLoggedIn = true;
-                }
-            } catch (err) {}
-
             try {
                 const rawFavs = JSON.parse(localStorage.getItem(STORAGE_KEY_FAVS));
                 if (Array.isArray(rawFavs)) {
@@ -1259,16 +1323,11 @@
 
             try {
                 const session = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION));
-                if (session) {
-                    if (session.userAccount) state.userAccount = session.userAccount;
-                    if (Array.isArray(session.profiles) && session.profiles.length > 0) {
-                        state.profiles = session.profiles;
-                    }
-                    if (session.stage && session.activeProfile) {
-                        state.currentStage = session.stage === 4 ? 4 : 3;
-                        const matched = state.profiles.find(p => p.id === session.activeProfile.id);
-                        state.activeProfile = matched || session.activeProfile;
-                    }
+                if (session && session.stage && session.activeProfile) {
+                    state.currentStage = session.stage;
+                    state.userAccount = session.userAccount || state.userAccount;
+                    state.profiles = session.profiles || state.profiles;
+                    state.activeProfile = session.activeProfile;
                 }
             } catch (err) {}
         })();
@@ -1293,11 +1352,12 @@
         // On page load, auto-restore saved session stage
         window.addEventListener("DOMContentLoaded", () => {
             if (state.currentStage === 4 && state.activeProfile) {
+                // Ensure profile UI elements are set before entering stage 4
                 const selected = state.activeProfile;
                 const avatarEl = document.getElementById("nav-active-avatar");
                 const nameEl = document.getElementById("dropdown-active-name");
                 const metaEl = document.getElementById("dropdown-user-meta");
-                if (avatarEl) avatarEl.innerHTML = renderSmileyAvatarHTML(selected.type, "w-full h-full", selected.customAvatar);
+                if (avatarEl) avatarEl.innerHTML = renderSmileyAvatarHTML(selected.type);
                 if (nameEl) nameEl.textContent = selected.name;
                 if (metaEl) {
                     const metaParts = [];
@@ -1306,22 +1366,17 @@
                     metaEl.textContent = metaParts.join(" • ");
                 }
                 goToStage(4);
-            } else {
+            } else if (state.currentStage === 3) {
                 goToStage(3);
+            } else {
+                goToStage(1);
             }
         });
 
         // =====================================================================
-        // SMILEY FACE & CUSTOM AVATAR RENDERER (SUNNY, CLOUDY, EMERALD, CUSTOM)
+        // SMILEY FACE AVATAR SVG RENDERER (SUNNY, CLOUDY, EMERALD)
         // =====================================================================
-        function renderSmileyAvatarHTML(type, sizeClasses = "w-full h-full", customImageUrl = "") {
-            if (customImageUrl && customImageUrl.trim() !== "") {
-                return `
-                    <div class="${sizeClasses} bg-zinc-800 relative overflow-hidden">
-                        <img src="${customImageUrl}" alt="Profile Picture" class="w-full h-full object-cover" onerror="this.style.display='none'">
-                    </div>
-                `;
-            }
+        function renderSmileyAvatarHTML(type, sizeClasses = "w-full h-full") {
             if (type === "sunny") {
                 return `
                     <div class="${sizeClasses} bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-500 flex items-center justify-center relative overflow-hidden">
@@ -1360,16 +1415,25 @@
         }
 
         // =====================================================================
-        // NAVIGATION CONTROLLER (STAGE 3 & STAGE 4)
+        // STRICT 4-STAGE NAVIGATION CONTROLLER
         // =====================================================================
-        function goToStage(stageNumber) {
+        function goToStage(stageNumber, signUpDefault = false) {
             state.currentStage = stageNumber;
             persistSession();
 
+            document.getElementById("stage-1-landing").classList.add("hidden");
+            document.getElementById("stage-2-auth").classList.add("hidden");
             document.getElementById("stage-3-profiles").classList.add("hidden");
             document.getElementById("stage-4-dashboard").classList.add("hidden");
 
-            if (stageNumber === 3) {
+            if (stageNumber === 1) {
+                document.getElementById("stage-1-landing").classList.remove("hidden");
+                window.scrollTo(0, 0);
+            } else if (stageNumber === 2) {
+                setAuthMode(signUpDefault);
+                document.getElementById("stage-2-auth").classList.remove("hidden");
+                window.scrollTo(0, 0);
+            } else if (stageNumber === 3) {
                 renderProfilesStage();
                 document.getElementById("stage-3-profiles").classList.remove("hidden");
                 window.scrollTo(0, 0);
@@ -1383,156 +1447,73 @@
         }
 
         function signOutVerolaflix() {
-            state.isLoggedIn = false;
-            localStorage.removeItem(STORAGE_KEY_LOGGED_IN);
+            localStorage.removeItem(STORAGE_KEY_SESSION);
             state.activeProfile = null;
-            state.currentStage = 3;
-            persistSession();
+            state.currentStage = 1;
+            goToStage(1);
+        }
+
+        // =====================================================================
+        // STAGE 1 -> STAGE 2 (AUTHENTICATION)
+        // =====================================================================
+        document.getElementById("landing-email-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const emailVal = document.getElementById("landing-email-input").value.trim();
+            if (emailVal) {
+                state.userAccount.email = emailVal;
+                document.getElementById("auth-email-input").value = emailVal;
+            }
+            goToStage(2, true);
+        });
+
+        function setAuthMode(isSignUp) {
+            state.isSignUpMode = isSignUp;
+            const heading = document.getElementById("auth-heading");
+            const extraFields = document.getElementById("signup-extra-fields");
+            const nameInput = document.getElementById("auth-name-input");
+            const ageInput = document.getElementById("auth-age-input");
+            const genderInput = document.getElementById("auth-gender-input");
+            const submitBtn = document.getElementById("auth-submit-button");
+            const promptText = document.getElementById("auth-switch-prompt");
+            const switchBtn = document.getElementById("auth-switch-btn");
+
+            if (isSignUp) {
+                heading.textContent = "Sign Up";
+                extraFields.classList.remove("hidden");
+                nameInput.setAttribute("required", "true");
+                ageInput.setAttribute("required", "true");
+                genderInput.setAttribute("required", "true");
+                submitBtn.textContent = "Create Account";
+                promptText.textContent = "Already have an account?";
+                switchBtn.textContent = "Sign in now.";
+            } else {
+                heading.textContent = "Sign In";
+                extraFields.classList.add("hidden");
+                nameInput.removeAttribute("required");
+                ageInput.removeAttribute("required");
+                genderInput.removeAttribute("required");
+                submitBtn.textContent = "Sign In";
+                promptText.textContent = "New to Verolaflix?";
+                switchBtn.textContent = "Sign up now.";
+            }
+        }
+
+        function toggleAuthMode() {
+            setAuthMode(!state.isSignUpMode);
+        }
+
+        // Stage 2 Submit -> Stage 3 ("Who's watching?")
+        document.getElementById("auth-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            state.userAccount.email = document.getElementById("auth-email-input").value.trim() || "member@verolaflix.com";
+            if (state.isSignUpMode) {
+                state.userAccount.name = document.getElementById("auth-name-input").value.trim();
+                state.userAccount.age = document.getElementById("auth-age-input").value.trim();
+                state.userAccount.gender = document.getElementById("auth-gender-input").value;
+            }
+            state.isManagingProfiles = false;
             goToStage(3);
-        }
-
-        // =====================================================================
-        // STAGE 3: ACCOUNT BUTTON (LOGIN/SIGN-IN LINK -> CUSTOMIZATION AFTER LOGIN)
-        // =====================================================================
-        function handleAccountButtonClick() {
-            if (!state.isLoggedIn) {
-                window.location.href = AUTH_PAGE_URL;
-                return;
-            }
-            openAccountCustomizationModal();
-        }
-
-        function updateStage3AccountMiniAvatar() {
-            const miniEl = document.getElementById("stage3-account-mini-avatar");
-            const labelEl = document.getElementById("stage3-account-btn-label");
-            if (miniEl) {
-                const primary = state.activeProfile || state.profiles[0];
-                if (primary) {
-                    miniEl.innerHTML = renderSmileyAvatarHTML(primary.type, "w-full h-full", primary.customAvatar);
-                }
-            }
-            if (labelEl) {
-                labelEl.textContent = state.isLoggedIn ? "Account" : "Sign In / Account";
-            }
-        }
-
-        function openAccountCustomizationModal() {
-            const initialProf = state.activeProfile || state.profiles[0];
-            state.acctEditingProfileId = initialProf ? initialProf.id : "sunny";
-            document.getElementById("acct-email-input").value = state.userAccount.email || "";
-            renderAccountProfileSelector();
-            loadProfileIntoAccountModal(state.acctEditingProfileId);
-            document.getElementById("account-custom-modal").classList.remove("hidden");
-        }
-
-        function closeAccountCustomizationModal() {
-            document.getElementById("account-custom-modal").classList.add("hidden");
-        }
-
-        function renderAccountProfileSelector() {
-            const selector = document.getElementById("acct-profile-selector");
-            if (!selector) return;
-            selector.innerHTML = state.profiles.map(p => {
-                const isSelected = p.id === state.acctEditingProfileId;
-                return `
-                    <button
-                        type="button"
-                        onclick="switchAccountModalProfile('${p.id}')"
-                        class="px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-2 border transition ${isSelected ? "bg-white text-black border-white" : "bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-zinc-500"}"
-                    >
-                        <span class="w-4 h-4 rounded-full overflow-hidden inline-block">${renderSmileyAvatarHTML(p.type, "w-full h-full", p.customAvatar)}</span>
-                        <span>${p.name}</span>
-                    </button>
-                `;
-            }).join("");
-        }
-
-        function switchAccountModalProfile(profileId) {
-            state.acctEditingProfileId = profileId;
-            renderAccountProfileSelector();
-            loadProfileIntoAccountModal(profileId);
-        }
-
-        function loadProfileIntoAccountModal(profileId) {
-            const prof = state.profiles.find(p => p.id === profileId) || state.profiles[0];
-            if (!prof) return;
-            state.acctModalAvatarType = prof.type || "sunny";
-            state.acctModalCustomImage = prof.customAvatar || "";
-            document.getElementById("acct-display-name-input").value = prof.name;
-            document.getElementById("acct-custom-img-url").value = prof.customAvatar && !prof.customAvatar.startsWith("data:") ? prof.customAvatar : "";
-            const fileInput = document.getElementById("acct-custom-img-file");
-            if (fileInput) fileInput.value = "";
-            refreshAccountAvatarPreview();
-        }
-
-        function selectAccountAvatarStyle(styleType) {
-            state.acctModalAvatarType = styleType;
-            state.acctModalCustomImage = "";
-            document.getElementById("acct-custom-img-url").value = "";
-            refreshAccountAvatarPreview();
-        }
-
-        function previewCustomAccountImageUrl(urlVal) {
-            state.acctModalCustomImage = urlVal.trim();
-            refreshAccountAvatarPreview();
-        }
-
-        function handleAccountImageUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                state.acctModalCustomImage = e.target.result;
-                document.getElementById("acct-custom-img-url").value = "";
-                refreshAccountAvatarPreview();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearCustomAccountImage() {
-            state.acctModalCustomImage = "";
-            document.getElementById("acct-custom-img-url").value = "";
-            const fileInput = document.getElementById("acct-custom-img-file");
-            if (fileInput) fileInput.value = "";
-            refreshAccountAvatarPreview();
-        }
-
-        function refreshAccountAvatarPreview() {
-            const previewEl = document.getElementById("acct-avatar-preview");
-            if (previewEl) {
-                previewEl.innerHTML = renderSmileyAvatarHTML(state.acctModalAvatarType, "w-full h-full", state.acctModalCustomImage);
-            }
-            ["sunny", "cloudy", "emerald"].forEach(t => {
-                const btn = document.getElementById("acct-style-" + t);
-                if (btn) {
-                    const active = !state.acctModalCustomImage && t === state.acctModalAvatarType;
-                    btn.classList.toggle("border-white", active);
-                    btn.classList.toggle("border-zinc-700", !active);
-                }
-            });
-        }
-
-        function saveAccountCustomization() {
-            const nameVal = document.getElementById("acct-display-name-input").value.trim();
-            if (!nameVal) {
-                showToast("Please enter a display name.");
-                return;
-            }
-            const prof = state.profiles.find(p => p.id === state.acctEditingProfileId);
-            if (prof) {
-                prof.name = nameVal;
-                prof.type = state.acctModalAvatarType;
-                prof.customAvatar = state.acctModalCustomImage;
-                if (state.activeProfile && state.activeProfile.id === prof.id) {
-                    state.activeProfile = prof;
-                }
-            }
-            state.userAccount.email = document.getElementById("acct-email-input").value.trim();
-            persistSession();
-            closeAccountCustomizationModal();
-            renderProfilesStage();
-            showToast(`Account & picture saved for "${nameVal}"`);
-        }
+        });
 
         // =====================================================================
         // STAGE 3: PROFILE SELECTION, '+' ADD PROFILE & MANAGE PROFILES
@@ -1543,7 +1524,6 @@
         }
 
         function renderProfilesStage() {
-            updateStage3AccountMiniAvatar();
             const container = document.getElementById("profiles-container");
             const heading = document.getElementById("profiles-stage-heading");
             const subtext = document.getElementById("profiles-stage-subtext");
@@ -1567,7 +1547,7 @@
                     class="group flex flex-col items-center gap-3 focus:outline-none"
                 >
                     <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-md overflow-hidden border-[3px] border-transparent group-hover:border-white transition-all duration-200 shadow-xl">
-                        ${renderSmileyAvatarHTML(profile.type, "w-full h-full", profile.customAvatar)}
+                        ${renderSmileyAvatarHTML(profile.type)}
                         ${state.isManagingProfiles ? `
                             <div class="absolute inset-0 bg-black/55 flex items-center justify-center">
                                 <div class="w-11 h-11 rounded-full border-2 border-white bg-black/60 flex items-center justify-center text-white">
@@ -1668,7 +1648,6 @@
                 if (prof) {
                     prof.name = rawName;
                     prof.type = state.modalAvatarType;
-                    prof.customAvatar = "";
                     showToast(`Updated profile "${rawName}"`);
                 }
             } else if (state.profiles.length < 3) {
@@ -1676,7 +1655,6 @@
                     id: "custom-" + Date.now(),
                     name: rawName,
                     type: state.modalAvatarType,
-                    customAvatar: "",
                     isDefault: false
                 });
                 showToast(`Created profile "${rawName}"`);
@@ -1700,7 +1678,7 @@
             const selected = state.profiles.find(p => p.id === profileId) || state.profiles[0];
             state.activeProfile = selected;
 
-            document.getElementById("nav-active-avatar").innerHTML = renderSmileyAvatarHTML(selected.type, "w-full h-full", selected.customAvatar);
+            document.getElementById("nav-active-avatar").innerHTML = renderSmileyAvatarHTML(selected.type);
             document.getElementById("dropdown-active-name").textContent = selected.name;
 
             const metaParts = [];
@@ -2148,7 +2126,6 @@
             if (e.key === "Escape") {
                 closeTitleModal();
                 closeProfileEditorModal();
-                closeAccountCustomizationModal();
             }
         });
     </script>
